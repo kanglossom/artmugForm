@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>신청 양식</title>
+    <style>
+        :root {
+            --bg-color: #f8fafd;
+            --card-bg: #ffffff;
+            --primary-blue: #0066ff;
+            --input-border: #e2e8f0;
+            --text-main: #1a202c;
+            --text-sub: #718096;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--input-border);
+            border-radius: 12px;
+            font-size: 15px;
+            background-color: #fcfdfe;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid var(--input-border);
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-sub);
+            transition: all 0.2s;
+        }
+
+        .toggle-btn.active {
+            background-color: #ebf4ff;
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .copy-btn {
+            width: 100%;
+            padding: 18px;
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: opacity 0.2s;
+        }
+
+        .copy-btn:hover {
+            opacity: 0.9;
+        }
+
+        .copy-btn:active {
+            transform: scale(0.99);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>신청 양식</h1>
+
+    <div class="row">
+        <div class="form-group">
+            <label>의뢰자 활동명</label>
+            <input type="text" id="name" placeholder="닉네임을 입력해주세요">
+        </div>
+        <div class="form-group">
+            <label>업로드 채널</label>
+            <input type="text" id="channel" placeholder="유튜브/치지직 등">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>사용용도</label>
+        <input type="text" id="purpose" placeholder="예: 개인 소장용, 유튜브 업로드용">
+    </div>
+
+    <div class="row">
+        <div class="form-group">
+            <label>의뢰하실 곡</label>
+            <input type="text" id="song" placeholder="곡 제목 - 아티스트">
+        </div>
+        <div class="form-group">
+            <label>예산</label>
+            <input type="text" id="budget" placeholder="생각하시는 예산 범위를 입력해주세요">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>희망하시는 마감일</label>
+        <input type="date" id="deadline">
+    </div>
+
+    <div class="form-group">
+        <label>자료 링크 (구글드라이브 or ZIP)</label>
+        <input type="text" id="driveLink" placeholder="일러스트, 음원, 가사 등 포함">
+    </div>
+
+    <div class="form-group">
+        <label>레퍼런스 링크 (선택)</label>
+        <input type="text" id="refLink" placeholder="참고 영상 또는 이미지 링크">
+    </div>
+
+    <div class="row">
+        <div class="form-group">
+            <label>썸네일 추가 여부</label>
+            <div class="button-group">
+                <button class="toggle-btn" onclick="toggleSelection(this, 'thumbnail', 'YES')">YES</button>
+                <button class="toggle-btn" onclick="toggleSelection(this, 'thumbnail', 'NO')">NO</button>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>공지 필독 여부</label>
+            <div class="button-group">
+                <button class="toggle-btn" onclick="toggleSelection(this, 'notice', '확인함')">YES</button>
+                <button class="toggle-btn" onclick="toggleSelection(this, 'notice', '확인안함')">NO</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label>희망하시는 연출</label>
+        <textarea id="direction" rows="4" placeholder="원하시는 분위기나 연출을 상세히 적어주세요"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label>라인업(크레딧)</label>
+        <input type="text" id="lineup" placeholder="없을 시 '없음' 기재">
+    </div>
+
+    <button class="copy-btn" onclick="copyForm()">양식 복사하기</button>
+</div>
+
+<script>
+    let selections = {
+        thumbnail: '',
+        notice: ''
+    };
+
+    function toggleSelection(btn, category, value) {
+        const buttons = btn.parentElement.querySelectorAll('.toggle-btn');
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selections[category] = value;
+    }
+
+    function copyForm() {
+        const data = {
+            name: document.getElementById('name').value,
+            channel: document.getElementById('channel').value,
+            purpose: document.getElementById('purpose').value,
+            song: document.getElementById('song').value,
+            budget: document.getElementById('budget').value,
+            deadline: document.getElementById('deadline').value,
+            driveLink: document.getElementById('driveLink').value,
+            refLink: document.getElementById('refLink').value,
+            direction: document.getElementById('direction').value,
+            lineup: document.getElementById('lineup').value,
+            thumbnail: selections.thumbnail,
+            notice: selections.notice
+        };
+
+        const template = `[신청 양식]
+1. 의뢰자 활동명: ${data.name}
+2. 업로드 채널: ${data.channel}
+3. 사용용도: ${data.purpose}
+4. 의뢰하실 곡: ${data.song}
+5. 예산: ${data.budget}
+6. 희망 마감일: ${data.deadline}
+7. 자료 링크: ${data.driveLink}
+8. 레퍼런스: ${data.refLink || '없음'}
+9. 썸네일 추가: ${data.thumbnail}
+10. 희망 연출: ${data.direction}
+11. 라인업: ${data.lineup}
+12. 공지필독여부: ${data.notice}`;
+
+        navigator.clipboard.writeText(template).then(() => {
+            alert('양식이 클립보드에 복사되었습니다! 신청 채널에 붙여넣어주세요.');
+        }).catch(err => {
+            alert('복사에 실패했습니다. 직접 드래그해서 복사해주세요.');
+        });
+    }
+</script>
+
+</body>
+</html>
