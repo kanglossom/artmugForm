@@ -6,16 +6,11 @@
     <title>신청 양식</title>
     <style>
         :root {
-            /* 첫 번째 이미지 참고: 파스텔 하늘색 배경 */
             --bg-color: #e3f6fd; 
-            /* 첫 번째 이미지 참고: 어두운 남색 글씨색 */
             --text-main: #1f3d5a; 
-            
             --card-bg: #ffffff;
             --primary-blue: #0066ff;
-            /* 두 번째 이미지 참고: 더 연한 테두리색 */
             --input-border: #d8e2ed; 
-            /* 두 번째 이미지 참고: 호버/포커스 시 더 짙은 테두리색 */
             --input-focus-border: #a2b8cf; 
             --text-sub: #718096;
         }
@@ -27,7 +22,7 @@
             justify-content: center;
             padding: 20px;
             margin: 0;
-            color: var(--text-main); /* 기본 글씨색 설정 */
+            color: var(--text-main);
         }
 
         .container {
@@ -59,36 +54,55 @@
         }
 
         input[type="text"],
-        input[type="date"],
         textarea {
             width: 100%;
             padding: 14px 16px;
-            border: 2px solid var(--input-border); /* 테두리 조금 더 선명하게 */
+            border: 2px solid var(--input-border);
             border-radius: 12px;
             font-size: 15px;
             background-color: #fcfdfe;
             box-sizing: border-box;
-            /* 두 번째 이미지 효과: 부드러운 전환 */
             transition: border-color 0.2s, box-shadow 0.2s; 
             color: var(--text-main);
         }
 
-        /* 두 번째 이미지 참고: 호버(마우스 올렸을 때) 효과 */
         input:hover, textarea:hover {
             border-color: var(--input-focus-border);
         }
 
-        /* 두 번째 이미지 참고: 포커스(클릭했을 때) 효과 */
         input:focus, textarea:focus {
             outline: none;
-            border-color: var(--primary-blue); /* 포커스 시엔 포인트 컬러 */
-            box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1); /* 약간의 글로우 효과 추가 */
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
         }
 
         .row {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 20px;
+        }
+
+        /* 체크박스 커스텀 디자인 */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 0;
+            cursor: pointer;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--primary-blue);
+        }
+
+        .checkbox-label {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-main);
+            cursor: pointer;
         }
 
         .button-group {
@@ -107,11 +121,6 @@
             font-weight: 600;
             color: var(--text-sub);
             transition: all 0.2s;
-        }
-
-        .toggle-btn:hover {
-            border-color: var(--input-focus-border);
-            color: var(--text-main);
         }
 
         .toggle-btn.active {
@@ -134,17 +143,10 @@
             transition: opacity 0.2s, transform 0.1s;
         }
 
-        .copy-btn:hover {
-            opacity: 0.9;
-        }
+        .copy-btn:hover { opacity: 0.9; }
+        .copy-btn:active { transform: scale(0.99); }
 
-        .copy-btn:active {
-            transform: scale(0.99);
-        }
-
-        ::placeholder {
-            color: #b1bdc9; /* 플레이스홀더 색상도 조금 더 연하게 조정 */
-        }
+        ::placeholder { color: #b1bdc9; }
     </style>
 </head>
 <body>
@@ -175,13 +177,13 @@
         </div>
         <div class="form-group">
             <label>예산</label>
-            <input type="text" id="budget" placeholder="생각하시는 예산 범위를 입력해주세요">
+            <input type="text" id="budget" placeholder="예산 범위를 입력해주세요">
         </div>
     </div>
 
     <div class="form-group">
         <label>희망하시는 마감일</label>
-        <input type="date" id="deadline">
+        <input type="text" id="deadline" placeholder="예: 2024년 5월 말까지, ASAP 등">
     </div>
 
     <div class="form-group">
@@ -203,11 +205,11 @@
             </div>
         </div>
         <div class="form-group">
-            <label>공지 필독 여부</label>
-            <div class="button-group">
-                <button class="toggle-btn" onclick="toggleSelection(this, 'notice', '확인함')">YES</button>
-                <button class="toggle-btn" onclick="toggleSelection(this, 'notice', '확인안함')">NO</button>
-            </div>
+            <label>공지사항 확인</label>
+            <label class="checkbox-group">
+                <input type="checkbox" id="noticeCheck">
+                <span class="checkbox-label">필독사항을 읽으셨나요?</span>
+            </label>
         </div>
     </div>
 
@@ -226,8 +228,7 @@
 
 <script>
     let selections = {
-        thumbnail: '',
-        notice: ''
+        thumbnail: ''
     };
 
     function toggleSelection(btn, category, value) {
@@ -238,14 +239,20 @@
     }
 
     function copyForm() {
-        // 필수 항목 체크 (예시: 이름, 곡 제목, 자료 링크)
+        const isNoticeChecked = document.getElementById('noticeCheck').checked;
+
         if(!document.getElementById('name').value || !document.getElementById('song').value || !document.getElementById('driveLink').value) {
             alert('필수 항목(활동명, 의뢰 곡, 자료 링크)을 입력해주세요.');
             return;
         }
 
-        if(!selections.thumbnail || !selections.notice) {
-            alert('썸네일 추가 여부와 공지 필독 여부를 선택해주세요.');
+        if(!selections.thumbnail) {
+            alert('썸네일 추가 여부를 선택해주세요.');
+            return;
+        }
+
+        if(!isNoticeChecked) {
+            alert('필독사항 확인 체크박스에 체크해주세요.');
             return;
         }
 
@@ -261,7 +268,7 @@
             direction: document.getElementById('direction').value,
             lineup: document.getElementById('lineup').value,
             thumbnail: selections.thumbnail,
-            notice: selections.notice
+            notice: isNoticeChecked ? "확인함" : "확인안함"
         };
 
         const template = `[신청 양식]
@@ -279,10 +286,9 @@
 12. 공지필독여부: ${data.notice}`;
 
         navigator.clipboard.writeText(template).then(() => {
-            alert('양식이 클립보드에 복사되었습니다! 신청 채널에 붙여넣어주세요.');
+            alert('양식이 클립보드에 복사되었습니다!');
         }).catch(err => {
-            alert('복사에 실패했습니다. 직접 드래그해서 복사해주세요.');
-            console.error('클립보드 복사 실패:', err);
+            alert('복사 실패. 직접 복사해주세요.');
         });
     }
 </script>
