@@ -9,7 +9,7 @@
             --bg-color: #e3f6fd; 
             --text-main: #1f3d5a; 
             --card-bg: #ffffff;
-            --primary-blue: #0066ff;
+            --primary-blue: #62A7BE; /* 요청하신 복사하기 버튼 컬러 */
             --input-border: #d8e2ed; 
             --input-focus-border: #a2b8cf; 
             --text-sub: #718096;
@@ -23,32 +23,33 @@
             padding: 20px;
             margin: 0;
             color: var(--text-main);
+            font-size: 14px; /* 전반적인 폰트 크기 축소 */
         }
 
         .container {
             width: 100%;
-            max-width: 800px;
+            max-width: 700px; /* 조금 더 슬림하게 조정 */
             background: var(--card-bg);
             border-radius: 24px;
-            padding: 40px;
+            padding: 30px 40px;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
         }
 
         h1 {
-            font-size: 28px;
+            font-size: 24px;
             font-weight: 800;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             color: var(--text-main);
         }
 
         .form-group {
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
 
         label {
             display: block;
             font-weight: 700;
-            font-size: 14px;
+            font-size: 13px;
             margin-bottom: 8px;
             color: var(--text-main);
         }
@@ -56,13 +57,13 @@
         input[type="text"],
         textarea {
             width: 100%;
-            padding: 14px 16px;
-            border: 2px solid var(--input-border);
+            padding: 12px 14px;
+            border: 1.5px solid var(--input-border);
             border-radius: 12px;
-            font-size: 15px;
+            font-size: 14px;
             background-color: #fcfdfe;
             box-sizing: border-box;
-            transition: border-color 0.2s, box-shadow 0.2s; 
+            transition: all 0.2s; 
             color: var(--text-main);
         }
 
@@ -73,80 +74,79 @@
         input:focus, textarea:focus {
             outline: none;
             border-color: var(--primary-blue);
-            box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+            box-shadow: 0 0 0 3px rgba(98, 167, 190, 0.1);
         }
 
         .row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            gap: 15px;
         }
 
-        /* 체크박스 커스텀 디자인 */
-        .checkbox-group {
+        /* 하단 체크박스 영역 디자인 (이미지 참고) */
+        .bottom-notice-box {
+            border: 1px dashed #d8e2ed;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 30px 0 20px 0;
             display: flex;
             align-items: center;
             gap: 10px;
-            padding: 12px 0;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
             cursor: pointer;
         }
 
         .checkbox-group input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
+            width: 18px;
+            height: 18px;
             cursor: pointer;
             accent-color: var(--primary-blue);
         }
 
         .checkbox-label {
-            font-weight: 600;
-            font-size: 15px;
-            color: var(--text-main);
-            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            color: #b36b85; /* 이미지와 유사한 톤의 텍스트 색상 */
         }
 
-        .button-group {
+        /* 버튼 영역 */
+        .action-group {
             display: flex;
-            gap: 10px;
-            margin-top: 8px;
+            gap: 12px;
         }
 
-        .toggle-btn {
-            flex: 1;
-            padding: 12px;
-            border: 2px solid var(--input-border);
-            border-radius: 10px;
-            background: white;
+        .btn {
+            padding: 14px 0;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
             cursor: pointer;
-            font-weight: 600;
-            color: var(--text-sub);
             transition: all 0.2s;
-        }
-
-        .toggle-btn.active {
-            background-color: #ebf4ff;
-            border-color: var(--primary-blue);
-            color: var(--primary-blue);
+            flex: 1;
+            text-align: center;
         }
 
         .copy-btn {
-            width: 100%;
-            padding: 18px;
             background-color: var(--primary-blue);
             color: white;
             border: none;
-            border-radius: 14px;
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 20px;
-            transition: opacity 0.2s, transform 0.1s;
         }
 
-        .copy-btn:hover { opacity: 0.9; }
-        .copy-btn:active { transform: scale(0.99); }
+        .reset-btn {
+            background-color: white;
+            color: #b36b85;
+            border: 1.5px solid #efdce3;
+        }
 
-        ::placeholder { color: #b1bdc9; }
+        .btn:hover { opacity: 0.9; }
+        .btn:active { transform: scale(0.98); }
+
+        ::placeholder { color: #b1bdc9; font-size: 13px; }
     </style>
 </head>
 <body>
@@ -157,17 +157,17 @@
     <div class="row">
         <div class="form-group">
             <label>의뢰자 활동명</label>
-            <input type="text" id="name" placeholder="닉네임을 입력해주세요">
+            <input type="text" id="name" placeholder="의뢰자 활동명 : 꼬마야(@komaya_a)">
         </div>
         <div class="form-group">
             <label>업로드 채널</label>
-            <input type="text" id="channel" placeholder="유튜브/치지직 등">
+            <input type="text" id="channel" placeholder="업로드 채널 : 유튜브 링크 등">
         </div>
     </div>
 
     <div class="form-group">
-        <label>사용용도</label>
-        <input type="text" id="purpose" placeholder="예: 개인 소장용, 유튜브 업로드용">
+        <label>사용 용도</label>
+        <input type="text" id="purpose" placeholder="사용 용도 : 투고용 / 상업용">
     </div>
 
     <div class="row">
@@ -183,7 +183,7 @@
 
     <div class="form-group">
         <label>희망하시는 마감일</label>
-        <input type="text" id="deadline" placeholder="예: 2024년 5월 말까지, ASAP 등">
+        <input type="text" id="deadline" placeholder="희망하시는 마감일 : 4월 20일 투고 예정이므로 19일까지 마감 희망합니다">
     </div>
 
     <div class="form-group">
@@ -192,30 +192,21 @@
     </div>
 
     <div class="form-group">
-        <label>레퍼런스 링크 (선택)</label>
-        <input type="text" id="refLink" placeholder="참고 영상 또는 이미지 링크">
+        <label>레퍼런스 자료 링크 (선택)</label>
+        <input type="text" id="refLink" placeholder="참고 영상, 이미지 링크(구글드라이브) 등">
     </div>
 
-    <div class="row">
-        <div class="form-group">
-            <label>썸네일 추가 여부</label>
-            <div class="button-group">
-                <button class="toggle-btn" onclick="toggleSelection(this, 'thumbnail', 'YES')">YES</button>
-                <button class="toggle-btn" onclick="toggleSelection(this, 'thumbnail', 'NO')">NO</button>
-            </div>
-        </div>
-        <div class="form-group">
-            <label>공지사항 확인</label>
-            <label class="checkbox-group">
-                <input type="checkbox" id="noticeCheck">
-                <span class="checkbox-label">필독사항을 읽으셨나요?</span>
-            </label>
+    <div class="form-group">
+        <label>썸네일 추가 여부</label>
+        <div class="row" style="grid-template-columns: 1fr 1fr; gap: 10px;">
+            <button class="btn reset-btn" style="padding: 10px; font-size: 13px;" id="thumbYes" onclick="selectThumb('YES')">YES</button>
+            <button class="btn reset-btn" style="padding: 10px; font-size: 13px;" id="thumbNo" onclick="selectThumb('NO')">NO</button>
         </div>
     </div>
 
     <div class="form-group">
         <label>희망하시는 연출</label>
-        <textarea id="direction" rows="4" placeholder="원하시는 분위기나 연출을 상세히 적어주세요"></textarea>
+        <textarea id="direction" rows="3" placeholder="원하시는 분위기나 연출을 상세히 적어주세요"></textarea>
     </div>
 
     <div class="form-group">
@@ -223,36 +214,39 @@
         <input type="text" id="lineup" placeholder="없을 시 '없음' 기재">
     </div>
 
-    <button class="copy-btn" onclick="copyForm()">양식 복사하기</button>
+    <div class="bottom-notice-box">
+        <label class="checkbox-group">
+            <input type="checkbox" id="noticeCheck">
+            <span class="checkbox-label">공지사항을 다 읽으셨나요?</span>
+        </label>
+    </div>
+
+    <div class="action-group">
+        <button class="btn copy-btn" onclick="copyForm()">양식 복사</button>
+        <button class="btn reset-btn" onclick="resetForm()">초기화</button>
+    </div>
 </div>
 
 <script>
-    let selections = {
-        thumbnail: ''
-    };
+    let thumbSelection = '';
 
-    function toggleSelection(btn, category, value) {
-        const buttons = btn.parentElement.querySelectorAll('.toggle-btn');
-        buttons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        selections[category] = value;
+    function selectThumb(val) {
+        thumbSelection = val;
+        document.getElementById('thumbYes').style.backgroundColor = val === 'YES' ? '#ebf4ff' : 'white';
+        document.getElementById('thumbNo').style.backgroundColor = val === 'NO' ? '#ebf4ff' : 'white';
+    }
+
+    function resetForm() {
+        if(confirm('작성하신 내용을 모두 초기화할까요?')) {
+            location.reload();
+        }
     }
 
     function copyForm() {
         const isNoticeChecked = document.getElementById('noticeCheck').checked;
 
-        if(!document.getElementById('name').value || !document.getElementById('song').value || !document.getElementById('driveLink').value) {
-            alert('필수 항목(활동명, 의뢰 곡, 자료 링크)을 입력해주세요.');
-            return;
-        }
-
-        if(!selections.thumbnail) {
-            alert('썸네일 추가 여부를 선택해주세요.');
-            return;
-        }
-
         if(!isNoticeChecked) {
-            alert('필독사항 확인 체크박스에 체크해주세요.');
+            alert('공지사항 확인 체크박스에 체크해주세요.');
             return;
         }
 
@@ -267,14 +261,13 @@
             refLink: document.getElementById('refLink').value,
             direction: document.getElementById('direction').value,
             lineup: document.getElementById('lineup').value,
-            thumbnail: selections.thumbnail,
-            notice: isNoticeChecked ? "확인함" : "확인안함"
+            thumbnail: thumbSelection || '미선택'
         };
 
         const template = `[신청 양식]
 1. 의뢰자 활동명: ${data.name}
 2. 업로드 채널: ${data.channel}
-3. 사용용도: ${data.purpose}
+3. 사용 용도: ${data.purpose}
 4. 의뢰하실 곡: ${data.song}
 5. 예산: ${data.budget}
 6. 희망 마감일: ${data.deadline}
@@ -282,8 +275,7 @@
 8. 레퍼런스: ${data.refLink || '없음'}
 9. 썸네일 추가: ${data.thumbnail}
 10. 희망 연출: ${data.direction}
-11. 라인업: ${data.lineup}
-12. 공지필독여부: ${data.notice}`;
+11. 라인업: ${data.lineup}`;
 
         navigator.clipboard.writeText(template).then(() => {
             alert('양식이 클립보드에 복사되었습니다!');
