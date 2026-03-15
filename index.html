@@ -6,15 +6,14 @@
     <title>신청 양식</title>
     <style>
         :root {
-            --bg-color: #e3f6fd; /* 배경색: 파스텔 하늘 */
-            --text-main: #1f3d5a; /* 메인 글씨색: 어두운 남색 */
+            --bg-color: #e3f6fd; 
+            --text-main: #1f3d5a; 
             --card-bg: #ffffff;
-            --primary-blue: #62A7BE; /* 메인 포인트 컬러: 하늘색 */
-            --input-border: #c9e1ec; /* 입력 박스 테두리: 연한 하늘색으로 수정 */
-            --input-focus-border: #a2b8cf; /* 포커스 시 테두리: 조금 더 짙은 하늘색 */
+            --primary-blue: #62A7BE; 
+            --input-border: #c9e1ec; 
+            --input-focus-border: #a2b8cf; 
             --text-sub: #718096;
-            --notice-pink: #62A7BE; /* 공지사항 텍스트 색상: 하늘색으로 변경 */
-            --reset-border: #c9e1ec; /* 초기화 버튼 테두리: 연한 하늘색으로 변경 */
+            --reset-border: #c9e1ec; 
         }
 
         body {
@@ -60,7 +59,7 @@
         textarea {
             width: 100%;
             padding: 12px 14px;
-            border: 1.5px solid var(--input-border); /* 테두리 컬러 수정 */
+            border: 1.5px solid var(--input-border);
             border-radius: 12px;
             font-size: 14px;
             background-color: #fcfdfe;
@@ -87,38 +86,69 @@
             gap: 15px;
         }
 
-        /* 하단 체크박스 영역 디자인 */
+        /* --- 하단 체크박스 커스텀 디자인 --- */
         .bottom-notice-box {
-            border: 1px dashed #c9e1ec; /* 점선 테두리 컬러 수정 */
+            border: 1px dashed #c9e1ec;
             border-radius: 12px;
-            padding: 15px;
+            padding: 18px 20px; /* 상하좌우 간격 동일하게 조정 */
             margin: 30px 0 20px 0;
             display: flex;
             align-items: center;
-            gap: 10px;
+            justify-content: flex-start;
         }
 
         .checkbox-group {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 12px;
             cursor: pointer;
+            user-select: none;
         }
 
-        .checkbox-group input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
-            cursor: pointer;
-            accent-color: var(--primary-blue);
+        /* 기본 체크박스 숨기기 */
+        .checkbox-group input {
+            display: none;
+        }
+
+        /* 커스텀 체크박스 모양 */
+        .custom-checkbox {
+            width: 22px;
+            height: 22px;
+            border: 1.5px solid var(--primary-blue);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8fdff;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        /* 체크되었을 때 배경색 변경 */
+        .checkbox-group input:checked + .custom-checkbox {
+            background-color: var(--primary-blue);
+        }
+
+        /* 체크 표시 (하얀색 ✓) */
+        .custom-checkbox::after {
+            content: '✓';
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .checkbox-group input:checked + .custom-checkbox::after {
+            display: block;
         }
 
         .checkbox-label {
             font-weight: 700;
             font-size: 14px;
-            color: var(--notice-pink); /* 텍스트 컬러 수정 */
+            color: var(--primary-blue);
         }
 
-        /* 버튼 영역 */
+        /* --- 버튼 영역 --- */
         .action-group {
             display: flex;
             gap: 12px;
@@ -143,8 +173,8 @@
 
         .reset-btn {
             background-color: white;
-            color: var(--primary-blue); /* 텍스트 컬러 수정 */
-            border: 1.5px solid var(--reset-border); /* 테두리 컬러 수정 */
+            color: var(--primary-blue);
+            border: 1.5px solid var(--reset-border);
         }
 
         .btn:hover { opacity: 0.9; }
@@ -220,6 +250,7 @@
     <div class="bottom-notice-box">
         <label class="checkbox-group">
             <input type="checkbox" id="noticeCheck">
+            <span class="custom-checkbox"></span>
             <span class="checkbox-label">공지사항을 다 읽으셨나요?</span>
         </label>
     </div>
@@ -235,7 +266,6 @@
 
     function selectThumb(val) {
         thumbSelection = val;
-        // 선택 시 배경색 변경 (연한 하늘색으로)
         document.getElementById('thumbYes').style.backgroundColor = val === 'YES' ? '#e3f6fd' : 'white';
         document.getElementById('thumbNo').style.backgroundColor = val === 'NO' ? '#e3f6fd' : 'white';
     }
